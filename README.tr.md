@@ -13,7 +13,7 @@
 ExeDock'un amacı, **masaüstü programlarını test etmek ve ara sıra kullanmak**. **Oyun, 3D ve video için uygun değildir**; ekran kartı ve ses desteği yoktur. Bu tür işler için Parallels, CrossOver veya gerçek bir Windows bilgisayar daha doğru seçimdir.
 
 > [!WARNING]
-> Proje henüz çok yeni ve yalnızca aşağıda anlattığım sistemde denendi. Bir sorunla karşılaşırsanız lütfen issue açın.
+> Proje henüz çok yeni ve yalnızca aşağıda anlattığım sistemde denendi. **Tek komutla kurulumun sıfırdan testi sürüyor.** Bir sorunla karşılaşırsanız lütfen issue açın.
 
 ## Özellikler
 

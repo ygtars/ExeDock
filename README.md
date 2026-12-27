@@ -17,7 +17,7 @@ So please take it for what it is: a tool for **testing and occasionally using or
 If you also have a small Mac and a server with some room, I hope it makes your day a bit easier.
 
 > [!WARNING]
-> Early version, used by its author on one setup: Apple silicon, macOS 26, Ubuntu 24.04. Please open an issue if something fails on yours.
+> Early version, tried only on the setup described below. **The one-command install is still being tested from scratch.** Please open an issue if something fails on yours.
 
 ## What it does
 
