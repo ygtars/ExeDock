@@ -24,14 +24,14 @@ printf 'HOST=%q\nVM=%q\nIP=%q\nCOMPUTER=EXEDOCK\nSNAPSHOT=clean\nKEYBOARD=%q\n' 
 EXEDOCK_CONFIG="$T" ./password.sh new
 D=$(ssh -n "${O[@]}" "$HOST" 'umask 077; mktemp -d ~/exedock-setup.XXXXXX')
 scp -q "${O[@]}" server/* "$HOST:$D/"; scp -q "${O[@]}" "$KEY" "$HOST:$D/key.pub"
-security find-generic-password -a test -s "exedock-$VM" -w | ssh "${O[@]}" "$HOST" "umask 077; cat > '$D/password'"
-ssh -t -o ConnectTimeout=8 "$HOST" "MIN_GB=${MIN_GB:-40} bash '$D/install.sh' check '$VM' '$IP'"
+ssh -t -o ConnectTimeout=8 "$HOST" "MIN_GB=${MIN_GB:-40} bash '$D/install.sh' check '$VM' '$IP'" || { ssh -n "${O[@]}" "$HOST" "cd '$D' && rm -f install.sh setup.ps1 autounattend.xml key.pub && rmdir '$D'"; exit 1; }
 echo "Copying the Windows ISO…"; scp "${O[@]}" "$ISO" "$HOST:$D/windows.iso"
+security find-generic-password -a test -s "exedock-$VM" -w | ssh "${O[@]}" "$HOST" "umask 077; cat > '$D/password'"
 ssh -t -o ConnectTimeout=8 "$HOST" "bash '$D/install.sh' create '$VM' '$IP' '${L[0]}' '${L[1]}' '${L[2]}'"
 
 echo "Windows is installing. This takes a while…"
 for i in $(seq 1 240); do
-  ssh -n "${O[@]}" -J "$HOST" "test@$IP" 'if exist C:\setup.done echo READY' 2>/dev/null | grep -q READY && ok=1 && break; sleep 15
+  ssh -n "${O[@]}" -J "$HOST" "test@$IP" 'if exist C:\setup.done echo READY' 2>/dev/null | grep READY >/dev/null && ok=1 && break; sleep 15
 done
 [ -n "$ok" ] || die "Windows did not become ready in an hour. Look at the VM on $HOST: virsh -c qemu:///system vncdisplay $VM"
 sleep 60 # setup restarts Windows once more

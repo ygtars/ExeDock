@@ -8,5 +8,5 @@ case "$1" in
 new) printf 'add-generic-password -U -a test -s "exedock-%s" -l "ExeDock" -w "Nx1-%s"\n' "$VM" "$(openssl rand -hex 16)" | /usr/bin/security -i ;;
 uygula)
   e=$(printf '%s' '$ProgressPreference="SilentlyContinue"; $p=ConvertTo-SecureString ([Console]::In.ReadLine().Trim()) -AsPlainText -Force; foreach($u in "test","Administrator"){ Set-LocalUser $u -Password $p -ErrorAction Stop; Set-LocalUser $u -PasswordNeverExpires $true }; "UYGULANDI"' | iconv -t UTF-16LE | base64 | tr -d '\n')
-  read_pw | /usr/bin/ssh "${O[@]}" -J "$HOST" "test@$IP" "powershell -NoProfile -EncodedCommand $e" | grep -q UYGULANDI ;;
+  read_pw | /usr/bin/ssh "${O[@]}" -J "$HOST" "test@$IP" "powershell -NoProfile -EncodedCommand $e" | grep UYGULANDI >/dev/null ;;
 esac

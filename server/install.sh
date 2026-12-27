@@ -14,15 +14,16 @@ check)
   sudo usermod -aG libvirt "$USER"
   if $V dominfo "$VM" >/dev/null 2>&1; then die "a VM named $VM already exists"; fi
   [ "$(df --output=avail -BG $I | tail -1 | tr -dc 0-9)" -ge "${MIN_GB:-40}" ] || die "at least ${MIN_GB:-40} GB of free space is needed in $I"
-  $V net-info default | grep -q 'Active: *yes' || $V net-start default; $V net-autostart default
-  if $V net-dumpxml default | grep -q "ip='$IP'"; then die "$IP is already reserved in the libvirt network"; fi ;;
+  [[ $($V net-info default) =~ Active:\ *yes ]] || $V net-start default; $V net-autostart default
+  if [[ $($V net-dumpxml default) == *"ip='$IP'"* ]]; then die "$IP is already reserved in the libvirt network"; fi ;;
 create)
+  trap 'rm -f password iso/autounattend.xml unattend.iso' EXIT # these hold the password
   MAC=$(printf '52:54:00:%02x:%02x:%02x' $((RANDOM % 256)) $((RANDOM % 256)) $((RANDOM % 256)))
   $V net-update default add ip-dhcp-host "<host mac='$MAC' name='$VM' ip='$IP'/>" --live --config
   curl -fsSL --retry 3 -o virtio.iso https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
   mkdir iso; sed -e "s/@PW@/$(cat password)/g" -e "s/@KB@/$4/g" -e "s/@LOC@/$5/g" autounattend.xml > iso/autounattend.xml
   sed -e "s/@TZ@/$6/" setup.ps1 > iso/setup.ps1; cp key.pub iso/
-  genisoimage -quiet -J -r -V UNATTEND -o unattend.iso iso; rm -f password iso/autounattend.xml
+  genisoimage -quiet -J -r -V UNATTEND -o unattend.iso iso
   for f in windows virtio unattend; do sudo mv "$f.iso" "$I/$VM-$f.iso"; sudo chown root:root "$I/$VM-$f.iso"; done
   sudo virt-install --connect qemu:///system --name "$VM" --memory 4096 --vcpus 4 --cpu host-passthrough --machine q35 --osinfo detect=on,require=off --import \
     --features hyperv.relaxed.state=on,hyperv.vapic.state=on,hyperv.spinlocks.state=on,hyperv.spinlocks.retries=8191 --clock offset=localtime,hypervclock_present=yes \
