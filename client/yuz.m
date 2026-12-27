@@ -86,7 +86,7 @@ static Yon* yon;
 - (void)dealloc { if (_bellek) munmap(_bellek, _boy); }
 @end
 static NSArray* anaPencereler(void) { NSMutableArray* a = [NSMutableArray new]; for (Pen* p in pencereler.allValues) if (!p.acilir && p.durum != WINDOW_HIDE && p.frame.size.width > 1) [a addObject:p]; return a; }
-static void bitti_mi(void) { if (!gordu) return; dispatch_after(dispatch_time(0, 1500 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{ if (!anaPencereler().count) exit(0); }); }
+static void bitti_mi(void) { if (!gordu) return; dispatch_after(dispatch_time(0, 3 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ if (!anaPencereler().count) exit(0); }); }
 static void hata(NSString* m) { [NSApp activateIgnoringOtherApps:YES]; NSAlert* a = [NSAlert new]; a.messageText = @"ExeDock"; a.informativeText = m; [a runModal]; exit(1); }
 
 // Pencere boyu ile eldeki görüntü uyuşmuyorsa (boyutlandırma sırasında) eski görüntüyü esnet

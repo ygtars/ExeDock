@@ -6,7 +6,7 @@ m() { [ "$TR" ] && printf '%s' "$2" || printf '%s' "$1"; } # m <English> <Türk�
 [ -f "$CONF" ] || { m "ExeDock is not set up yet. Run setup.sh first." "ExeDock henüz kurulmamış. Önce setup.sh çalıştır." >&2; exit 1; }
 PORT=13389; COMPUTER=EXEDOCK; SNAPSHOT=clean; KEYBOARD=409; APPS=/Applications/Windows
 . "$CONF" # HOST, VM, IP
-H="$HOST"; SURUM=12; YUZ=5
+H="$HOST"; SURUM=12; YUZ=6
 R="$(cd "$(dirname "$0")" && pwd)"; UYG="$APPS"; DURUM="$HOME/Library/Application Support/ExeDock"
 O=(-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new)
 export LC_ALL=en_US.UTF-8

@@ -45,9 +45,14 @@ static NSString* yuz_sec(NSString* exe) { // Windows programı -> Mac uygulamas�
     if (!klasor && k.length > 4 && ![k hasPrefix:@"c:\\windows\\"] && [exe hasPrefix:k]) klasor = a; }
   return ad ?: klasor ?: genelYuz();
 }
+static void yuz_ac(NSString* y);
+// Yüz kapandığı anda (ör. kurulum ekran değiştirirken) yeni pencere geldiyse sahipsiz kalmasın: yüzü yeniden aç
+static void yasat(NSString* y) { if (yuzler[y]) return; for (NSDictionary* p in pens.allValues) { UINT32 st = (UINT32)L(p, @"stil"), ex = (UINT32)L(p, @"ex");
+  BOOL acilir = (st & WS_CAPTION) != WS_CAPTION && ((ex & (WS_EX_TOOLWINDOW|WS_EX_NOACTIVATE|WS_EX_TOPMOST)) || L(p, @"sahip")) && !(ex & WS_EX_APPWINDOW);
+  if ([p[@"yuz"] isEqual:y] && !acilir && L(p, @"durum") && L(p, @"w") > 2 && L(p, @"h") > 2) { KAYIT(@"yeniden %@", y); yuz_ac(y); return; } } }
 static void yuz_ac(NSString* y) { if (yuzler[y] || [aciliyor containsObject:y]) return; [aciliyor addObject:y]; NSWorkspaceOpenConfiguration* c = [NSWorkspaceOpenConfiguration configuration]; c.arguments = @[@"--bagla"];
   [NSWorkspace.sharedWorkspace openApplicationAtURL:[NSURL fileURLWithPath:y] configuration:c completionHandler:^(NSRunningApplication* a, NSError* e) { if (e) NSLog(@"yuz acilamadi %@", e); }];
-  dispatch_after(dispatch_time(0, 8 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [aciliyor removeObject:y]; }); }
+  dispatch_after(dispatch_time(0, 3 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ if (![aciliyor containsObject:y]) return; [aciliyor removeObject:y]; yasat(y); }); }
 static void dagit(NSNumber* k) {
   NSMutableDictionary* p = pens[k]; if (!p || [p[@"ad"] isEqual:@"nx-bekle"]) return; NSString* y = p[@"yuz"]; // nx-bekle: bağlantıyı açık tutan görünmez pencere
   if (!y) { NSMutableDictionary* s = pens[p[@"sahip"]]; if (s[@"yuz"]) y = s[@"yuz"]; else if (p[@"exe"]) y = yuz_sec(p[@"exe"]);
@@ -76,7 +81,7 @@ static void dinle(void) {
     [NSThread detachNewThreadWithBlock:^{ NSDictionary* m = oku(f); NSString* y = [m[@"t"] isEqual:@"merhaba"] ? m[@"app"] : nil; if (!y) { close(f); return; }
       ANA( yuzler[y] = @(f); kuyruk[y] = dispatch_queue_create("yuz", DISPATCH_QUEUE_SERIAL); [aciliyor removeObject:y]; if (sonImlec) gonder(y, sonImlec); for (NSNumber* k in pens.allKeys) if ([pens[k][@"yuz"] isEqual:y]) { [pens[k] removeObjectForKey:@"verildi"]; dagit(k); } );
       for (;;) @autoreleasepool { NSDictionary* g = oku(f); if (!g) break; ANA( girdi_isle(y, g); ); }
-      ANA( if ([yuzler[y] intValue] == f) { [yuzler removeObjectForKey:y]; [kuyruk removeObjectForKey:y]; } dispatch_after(dispatch_time(0, NSEC_PER_SEC), dispatch_get_main_queue(), ^{ close(f); }); ); }]; } }];
+      ANA( if ([yuzler[y] intValue] == f) { [yuzler removeObjectForKey:y]; [kuyruk removeObjectForKey:y]; } dispatch_after(dispatch_time(0, NSEC_PER_SEC), dispatch_get_main_queue(), ^{ close(f); yasat(y); }); ); }]; } }];
 }
 
 static BOOL win_order(rdpContext* c, const WINDOW_ORDER_INFO* oi, const WINDOW_STATE_ORDER* st) {
