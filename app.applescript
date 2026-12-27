@@ -16,11 +16,10 @@ on open dosyalar
 	repeat with d in dosyalar
 		set a to a & " " & quoted form of POSIX path of d
 	end repeat
-	display notification m("Sending the file to Windows…", "Dosya Windows'a gönderiliyor…") with title "ExeDock"
 	calistir(a, false)
 end open
 on run
-	set l to {m("Send file…", "Dosya gönder…"), m("Show programs", "Programları göster"), m("Full desktop (Windows App)", "Tam masaüstü (Windows App)"), m("Shut down Windows", "Windows'u kapat"), m("Back to clean state", "Temiz hale dön")}
+	set l to {m("Send file…", "Dosya gönder…"), m("Show programs", "Programları göster"), m("Full desktop", "Tam masaüstü"), m("Shut down Windows", "Windows'u kapat"), m("Back to clean state", "Temiz hale dön")}
 	set c to choose from list l with title "ExeDock" with prompt m("What would you like to do?", "Ne yapalım?") default items {item 1 of l} OK button name m("OK", "Tamam") cancel button name m("Cancel", "Vazgeç")
 	if c is false then return
 	set c to item 1 of c

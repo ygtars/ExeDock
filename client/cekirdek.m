@@ -49,7 +49,7 @@ static void yuz_ac(NSString* y) { if (yuzler[y] || [aciliyor containsObject:y]) 
   [NSWorkspace.sharedWorkspace openApplicationAtURL:[NSURL fileURLWithPath:y] configuration:c completionHandler:^(NSRunningApplication* a, NSError* e) { if (e) NSLog(@"yuz acilamadi %@", e); }];
   dispatch_after(dispatch_time(0, 8 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [aciliyor removeObject:y]; }); }
 static void dagit(NSNumber* k) {
-  NSMutableDictionary* p = pens[k]; if (!p) return; NSString* y = p[@"yuz"];
+  NSMutableDictionary* p = pens[k]; if (!p || [p[@"ad"] isEqual:@"nx-bekle"]) return; NSString* y = p[@"yuz"]; // nx-bekle: bağlantıyı açık tutan görünmez pencere
   if (!y) { NSMutableDictionary* s = pens[p[@"sahip"]]; if (s[@"yuz"]) y = s[@"yuz"]; else if (p[@"exe"]) y = yuz_sec(p[@"exe"]);
     if (!y) { if (L(p, @"w") < 1 || L(p, @"h") < 1 || !L(p, @"durum") || p[@"soruldu"]) return; p[@"soruldu"] = @YES; UINT32 w = k.unsignedIntValue; dispatch_async(girdi, ^{ RAIL_GET_APPID_REQ_ORDER o = { w }; if (rail) (void)rail->ClientGetAppIdRequest(rail, &o); });
       dispatch_after(dispatch_time(0, 1500 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{ if (pens[k] == p && !p[@"yuz"]) { p[@"yuz"] = genelYuz(); dagit(k); } }); return; }

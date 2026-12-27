@@ -2,8 +2,8 @@
 # Builds ExeDock.app and makes it the default app for .exe and .msi. BUILD_ONLY=<folder> only builds.
 set -e; cd "$(dirname "$0")"; A="/Applications/ExeDock.app"; T=$(mktemp -d)/"ExeDock.app"
 osacompile -o "$T" app.applescript
-cp exedock.sh password.sh desktop.rdp "$T/Contents/Resources/"; cp -R guest "$T/Contents/Resources/"
-client/build.sh; cp client/Yuz client/Cekirdek "$T/Contents/Resources/"; W="$T/Contents/Resources/Windows Program.app/Contents"; mkdir -p "$W/MacOS" "$W/Resources"; cp client/Yuz "$W/MacOS/"; cp "$T/Contents/Resources/"*let.icns "$W/Resources/simge.icns"
+cp exedock.sh password.sh "$T/Contents/Resources/"; cp -R guest "$T/Contents/Resources/"
+client/build.sh; cp client/Yuz client/Cekirdek client/Ilerleme "$T/Contents/Resources/"; W="$T/Contents/Resources/Windows Program.app/Contents"; mkdir -p "$W/MacOS" "$W/Resources"; cp client/Yuz "$W/MacOS/"; cp "$T/Contents/Resources/"*let.icns "$W/Resources/simge.icns"
 plutil -create xml1 "$W/Info.plist"; for kv in CFBundleIdentifier=io.github.ygtars.exedock.genel "CFBundleName=Windows Program" CFBundleExecutable=Yuz CFBundlePackageType=APPL CFBundleIconFile=simge; do plutil -insert "${kv%%=*}" -string "${kv#*=}" "$W/Info.plist"; done; plutil -insert NSHighResolutionCapable -bool true "$W/Info.plist"
 P="$T/Contents/Info.plist"
 plutil -replace CFBundleIdentifier -string io.github.ygtars.exedock "$P"
@@ -13,6 +13,7 @@ codesign --force --deep -s - "$T" 2>/dev/null
 preview/build.sh "$T"; codesign --force -s - "$T" 2>/dev/null; codesign -v --deep "$T" # after --deep, which would drop the entitlements of the extension
 if [ -n "$BUILD_ONLY" ]; then mkdir -p "$BUILD_ONLY"; rm -rf "$BUILD_ONLY/ExeDock.app"; mv "$T" "$BUILD_ONLY/"; exit; fi
 rm -rf "$A"; mv "$T" "$A"
+pkill -U "$UID" -f "exedock.sh izle" || true # the old watcher would keep looking for the old version
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$A"
 pluginkit -a "$A/Contents/PlugIns/Onizleme.appex"; pluginkit -e use -i io.github.ygtars.exedock.preview
 echo "macOS may ask whether .exe and .msi files should open with ExeDock."

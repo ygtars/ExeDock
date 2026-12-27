@@ -28,6 +28,9 @@ If you also have a small Mac and a server with some room, I hope it makes your d
 - **Back to clean:** one click returns Windows to the state it had right after setup, ready for the next test.
 - **Finder shows the real icon** inside `.exe` files.
 - **Text clipboard** works both ways.
+- **Copy progress:** large installers show how much has been sent and how long is left, and you can cancel.
+- **Full desktop** when you need it, in its own window and without a password prompt.
+- **Hidden installs stay visible.** If an installer hides its window while it works, a small window tells you it is still running.
 - **Windows shuts itself down** after about 30 minutes without use.
 
 Not there yet: sound, image and file clipboard, automatic reconnect, opening Mac documents in Windows programs. A second monitor is untested.
