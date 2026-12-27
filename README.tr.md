@@ -6,9 +6,15 @@
 
 ## Neden
 
-ExeDock basit bir ihtiyaçtan çıktı: Mac'te Windows yazılımı geliştiriyoruz. Bir kurulum dosyasını ya da `.exe`'yi denemek için Mac'ten ayrılmak, koca bir uzak masaüstü açmak ya da ikinci bir bilgisayar tutmak istemedik.
+Dürüst cevap: 8 GB RAM'li bir M1 Mac'te çalışıyorum. 😄
 
-Amacı **sıradan masaüstü programlarını test etmek ve ara sıra kullanmak**. **Oyun için değil.** 3D, video, ekran kartı ya da çok düşük gecikme isteyen işlere de uygun değil: ekran kartı ve ses yok. Bunlar gerekiyorsa Parallels'a, CrossOver'a ya da gerçek bir PC'ye bak.
+Yazdığım yazılımların Windows'ta da çalışması gerekiyor, arada bir kurulum dosyası ya da `.exe` denemem lazım. Bu küçücük makinede, açık duran onca şeyin yanında bir de koca Windows çalıştırmak pek keyifli olmayacaktı. Ama kenarda belleği boş duran bir Linux sunucum vardı. Ben de dedim ki: ağır işi sunucu yapsın, Mac'im sadece pencereyi göstersin.
+
+Sonra tek bir düğmeye basmak için koca uzak masaüstüne bakmaktan sıkıldım, her programın kendi penceresi oldu. Sonra kendi Dock simgesi. Sonra bir uygulamayı Mac'te çöpe atınca Windows'tan da gitsin istedim, artık onu da soruyor. ExeDock aşağı yukarı böyle ortaya çıktı.
+
+O yüzden onu olduğu gibi gör: **sıradan masaüstü programlarını test etmek ve ara sıra kullanmak** için bir araç. **Oyun için değil**, 3D ve video için de değil. Ekran kartı da ses de yok. Bunlar gerekiyorsa Parallels'a, CrossOver'a ya da gerçek bir PC'ye bak.
+
+Senin de küçük bir Mac'in ve kenarda biraz yeri olan bir sunucun varsa umarım işini kolaylaştırır.
 
 > [!WARNING]
 > Erken sürüm. Geliştiricisi tek bir düzende kullanıyor: Apple silicon, macOS 26, Ubuntu 24.04. Sende sorun çıkarsa lütfen issue aç.

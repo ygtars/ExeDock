@@ -6,9 +6,15 @@
 
 ## Why
 
-ExeDock started from a simple need: we build Windows software on a Mac and wanted to try an installer or an `.exe` without leaving the Mac, opening a full remote desktop or keeping a second computer around.
+Honest answer: I work on an M1 Mac with 8 GB of RAM. 😄
 
-It is made for **testing and occasional use of ordinary desktop programs**. It is **not made for games**, 3D, video or anything that needs a graphics card or low latency: there is no GPU and no sound. If that is what you need, look at Parallels, CrossOver or a real PC.
+I write software that also has to run on Windows, so every now and then I need to try an installer or an `.exe`. Running a whole Windows on this little machine, next to everything else I have open, was never going to be fun. But I did have a Linux server sitting there with memory to spare. So: let the server do the heavy lifting, and let my Mac just show the window.
+
+Then I got tired of staring at a full remote desktop to click one button, so every program got its own window. Then its own Dock icon. Then I moved an app to the Trash and half expected it to disappear from Windows too, so now it offers to do that. That is roughly how ExeDock happened.
+
+So please take it for what it is: a tool for **testing and occasionally using ordinary desktop programs**. It is **not made for games**, 3D or video. There is no graphics card and no sound. If that is what you need, look at Parallels, CrossOver or a real PC.
+
+If you also have a small Mac and a server with some room, I hope it makes your day a bit easier.
 
 > [!WARNING]
 > Early version, used by its author on one setup: Apple silicon, macOS 26, Ubuntu 24.04. Please open an issue if something fails on yours.
