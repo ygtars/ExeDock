@@ -49,15 +49,25 @@ Görünmeyen bir çekirdek, [FreeRDP](https://www.freerdp.com) ile tek bir Remot
 | **Mac** | iMac M1, 8 GB RAM, 4.5K Retina ekran |
 | **Sunucu** | Intel Core i7-11700F, 16 GB RAM, NVMe disk, Ubuntu 24.04, başka işlere de bakıyor |
 | **Windows** | Server 2019, 4 vCPU, 4 GB RAM |
-| **Ağ** | Aynı ev ağı. Sunucu gigabit kabloda, Mac ise **Wi-Fi**'da (802.11ac, yaklaşık 7 ms ping) |
+| **Ağ** | Mac 5 GHz **Wi-Fi**'da. Arada bir güvenlik duvarı ve maalesef **100 Mbit** switch'ler var. Ping yaklaşık 7 ms |
 
 ```
-iMac M1 ))) Wi-Fi ))) modem ─── gigabit kablo ─── Linux sunucu ─ özel ağ ─ Windows
+iMac M1
+  )))  5 GHz Wi-Fi
+erişim noktası (AP)
+  │    100 Mbit switch (maalesef)
+FortiGate 60F
+  │    100 Mbit switch (yine maalesef)
+gigabit switch
+  │
+Linux sunucu ── özel ağ ── Windows
 ```
 
-Windows'un ev ağında adresi yok. Sunucunun içindeki özel bir ağda duruyor, Mac ona SSH üzerinden ulaşıyor.
+Güvenlik duvarının iki bacağı da 100 Mbit switch'te, yani sunucunun yanındaki gigabit switch daha çok moral olsun diye orada. 😄 Mac ile sunucu arasında gördüğüm hız yaklaşık 11 MB/sn.
 
-Wi-Fi üstünden, tam Retina çözünürlükte bile günlük kullanımda hız ya da çizim sorunu yaşamıyorum: yazı yazmak, menüler, pencere taşımak ve boyutlandırmak gayet rahat. Ölçtüğüm birkaç süre:
+Windows'un yerel ağda adresi yok. Sunucunun içindeki özel bir ağda duruyor, Mac ona SSH üzerinden ulaşıyor.
+
+Bu yolun üstünden, tam Retina çözünürlükte bile günlük kullanımda hız ya da çizim sorunu yaşamıyorum: yazı yazmak, menüler, pencere taşımak ve boyutlandırmak gayet rahat. Ölçtüğüm birkaç süre:
 
 | | |
 |---|---|

@@ -49,15 +49,25 @@ A hidden core process holds a single RemoteApp (RAIL) session using [FreeRDP](ht
 | **Mac** | iMac M1, 8 GB RAM, 4.5K Retina display |
 | **Server** | Intel Core i7-11700F, 16 GB RAM, NVMe disk, Ubuntu 24.04, also busy with other jobs |
 | **Windows VM** | Server 2019, 4 vCPU, 4 GB RAM |
-| **Network** | Same home network. The server is on gigabit cable, the Mac is on **Wi-Fi** (802.11ac, about 7 ms ping) |
+| **Network** | The Mac is on 5 GHz **Wi-Fi**, and there is a firewall and, sadly, **100 Mbit** switches on the way. Ping is about 7 ms |
 
 ```
-iMac M1 ))) Wi-Fi ))) router ─── gigabit cable ─── Linux server ─ private network ─ Windows VM
+iMac M1
+  )))  5 GHz Wi-Fi
+access point
+  │    100 Mbit switch (sadly)
+FortiGate 60F
+  │    100 Mbit switch (also sadly)
+gigabit switch
+  │
+Linux server ── private network ── Windows VM
 ```
 
-The VM has no address on the home network. It sits on a private network inside the server, and the Mac reaches it through SSH.
+Both legs of the firewall sit on 100 Mbit switches, so the gigabit switch next to the server is mostly there for moral support. 😄 In practice I get about 11 MB/s between the Mac and the server.
 
-Even over Wi-Fi, at full Retina resolution, I have no trouble with speed or drawing in day-to-day use: typing, menus, moving and resizing windows feel fine. A few times I measured:
+The VM has no address on the local network. It sits on a private network inside the server, and the Mac reaches it through SSH.
+
+Even over this path, at full Retina resolution, I have no trouble with speed or drawing in day-to-day use: typing, menus, moving and resizing windows feel fine. A few times I measured:
 
 | | |
 |---|---|
