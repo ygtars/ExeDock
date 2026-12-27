@@ -15,6 +15,7 @@ if [ -n "$BUILD_ONLY" ]; then mkdir -p "$BUILD_ONLY"; rm -rf "$BUILD_ONLY/ExeDoc
 rm -rf "$A"; mv "$T" "$A"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$A"
 pluginkit -a "$A/Contents/PlugIns/Onizleme.appex"; pluginkit -e use -i io.github.ygtars.exedock.preview
+echo "macOS may ask whether .exe and .msi files should open with ExeDock."
 swift - "$A" <<'X'
 import AppKit
 import UniformTypeIdentifiers

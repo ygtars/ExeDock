@@ -6,7 +6,7 @@ m() { [ "$TR" ] && printf '%s' "$2" || printf '%s' "$1"; } # m <English> <Türk�
 [ -f "$CONF" ] || { m "ExeDock is not set up yet. Run setup.sh first." "ExeDock henüz kurulmamış. Önce setup.sh çalıştır." >&2; exit 1; }
 PORT=13389; COMPUTER=EXEDOCK; SNAPSHOT=clean; KEYBOARD=409; APPS=/Applications/Windows
 . "$CONF" # HOST, VM, IP
-H="$HOST"; SURUM=7; YUZ=4
+H="$HOST"; SURUM=7; YUZ=5
 R="$(cd "$(dirname "$0")" && pwd)"; UYG="$APPS"; DURUM="$HOME/Library/Application Support/ExeDock"
 O=(-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new)
 export LC_ALL=en_US.UTF-8
@@ -27,13 +27,17 @@ hazirla() {
   fi
 }
 IST="$R/Cekirdek"; KAYIT="$HOME/Library/Logs/ExeDock.log"
-acik() { /usr/bin/pgrep -f "Resources/Cekirdek --port" >/dev/null; }
-baglan() {
-  acik && return; hazirla
+acik() { /usr/bin/pgrep -xU "$UID" Cekirdek >/dev/null; }
+hazir() { acik && grep -q '^HAZIR' "$KAYIT" 2>/dev/null; }
+baglan() { # aynı anda açılan programlar tek bağlantıyı paylaşır
+  hazir && return; mkdir -p "$DURUM"
+  for i in $(seq 1 150); do /usr/bin/shlock -f "$DURUM/kilit" -p $$ && break; sleep 1; done; trap 'rm -f "$DURUM/kilit"' EXIT
+  hazir && { rm -f "$DURUM/kilit"; return; }
+  hazirla
   local c; c=$(w '& C:\nx\kimlik.ps1' | tr -dc '0-9a-f')
   [ ${#c} = 64 ] || hata "$(m "The identity of Windows could not be verified." "Windows'un kimliği doğrulanamadı.")"
   ( trap '' HUP; /usr/bin/security find-generic-password -a test -s "exedock-$VM" -w | WLOG_LEVEL=ERROR "$IST" --port $PORT --sertifika "$c" --bilgisayar "$COMPUTER" --klavye "$KEYBOARD" >"$KAYIT" 2>&1 ) >/dev/null 2>&1 &
-  for i in $(seq 1 80); do sleep 0.5; grep -q '^HAZIR' "$KAYIT" 2>/dev/null && { sleep 1; return; }; [ "$i" -gt 6 ] && ! acik && break; done
+  for i in $(seq 1 80); do sleep 0.5; grep -q '^HAZIR' "$KAYIT" 2>/dev/null && { sleep 1; rm -f "$DURUM/kilit"; return; }; [ "$i" -gt 6 ] && ! acik && break; done
   hata "$(m "Could not connect to Windows. Details: ~/Library/Logs/ExeDock.log" "Windows'a bağlanılamadı. Ayrıntı: ~/Library/Logs/ExeDock.log")"
 }
 calistir() { w "& C:\\nx\\ac.ps1 -B64 '$1'" | grep -q ACILDI || hata "$(m "The program was not found in Windows." "Program Windows'ta bulunamadı.")"; }
@@ -59,7 +63,7 @@ silinen() { # id ad yol yerlesik
 esitle() {
   local satir id ad yol hedef yer g A var=" " SORULDU=0
   mkdir -p "$DURUM"; [ -d "$UYG" ] || rm -f "$DURUM/gorulen"
-  satir=$(w '& C:\nx\liste.ps1; "TAMAM"') || return 1
+  satir=$(w "if ((Get-Content C:\\nx\\surum -EA 0) -eq '$SURUM') { & C:\\nx\\liste.ps1; 'TAMAM' }") || return 1
   printf '%s\n' "$satir" | grep -qx TAMAM || return 1
   mkdir -p "$UYG"
   while read -r p id ad yol hedef yer; do
@@ -87,7 +91,7 @@ esitle() {
   for A in "$UYG"/*.app; do [ -f "$A/Contents/Resources/nx-id" ] || continue; id=$(cat "$A/Contents/Resources/nx-id"); [[ $var == *" $id "* ]] || { echo "- $(basename "$A" .app)"; rm -rf "$A" "$DURUM/kaldiriliyor-$id"; }; done
   for A in "$DURUM"/kaldiriliyor-*; do [ -f "$A" ] && [[ $var != *" ${A##*-} "* ]] && rm -f "$A"; done
   # Görülenler: şu an Mac'te olanlar + silinmiş ama sonucu belli olmayanlar
-  { cat "$UYG"/*.app/Contents/Resources/nx-id 2>/dev/null; for id in $(cat "$DURUM/gorulen" 2>/dev/null); do [[ $var == *" $id "* ]] && echo "$id"; done; } | sort -u > "$DURUM/gorulen.yeni"; mv "$DURUM/gorulen.yeni" "$DURUM/gorulen"
+  { cat "$UYG"/*.app/Contents/Resources/nx-id 2>/dev/null; for id in $(cat "$DURUM/gorulen" 2>/dev/null); do [[ $var == *" $id "* ]] && echo "$id"; done; } | sort -u > "$DURUM/gorulen.$$"; mv "$DURUM/gorulen.$$" "$DURUM/gorulen"
 }
 izle_baslat() { /usr/bin/pgrep -f "exedock.sh izle" >/dev/null && return; ( trap '' HUP; exec "$R/exedock.sh" izle ) >/dev/null 2>&1 </dev/null & }
 case "$1" in

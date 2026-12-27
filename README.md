@@ -17,7 +17,7 @@ So please take it for what it is: a tool for **testing and occasionally using or
 If you also have a small Mac and a server with some room, I hope it makes your day a bit easier.
 
 > [!WARNING]
-> Early version, tried only on the setup described below. **The one-command install is still being tested from scratch.** Please open an issue if something fails on yours.
+> Early version, tried only on the setup described below. Please open an issue if something fails on yours.
 
 ## What it does
 
@@ -73,6 +73,7 @@ Even over this path, at full Retina resolution, I have no trouble with speed or 
 |---|---|
 | Opening a program while connected | 1.5 to 3 seconds |
 | Opening the first program, including the connection | 9 to 18 seconds |
+| Opening two programs at once while Windows is shut down | 18 seconds |
 | Closing a window | 0.04 seconds |
 
 These are single measurements with small programs such as Notepad, Paint and WordPad, not a benchmark. I have not tried it over the internet or a slow connection.
@@ -91,7 +92,9 @@ cd ExeDock
 ./setup.sh user@server ~/Downloads/windows-server-2019.iso
 ```
 
-This installs KVM on the server, creates the VM, builds the app on your Mac and makes it the default for `.exe` and `.msi` files. Settings are in `~/.config/exedock/config`.
+This installs KVM on the server, creates the VM, builds the app on your Mac and makes it the default for `.exe` and `.msi` files. On my setup the whole thing took about 17 minutes, mostly copying the ISO. At the end macOS asks whether `.exe` and `.msi` files should open with ExeDock.
+
+Windows gets a disk of up to 32 GB. If the server is short on space, make it smaller: `DISK_GB=24 MIN_GB=30 ./setup.sh ...`. Settings are in `~/.config/exedock/config`.
 
 ## Security
 

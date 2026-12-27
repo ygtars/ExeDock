@@ -140,7 +140,7 @@ static BOOL baglan(void) { struct sockaddr_un a = adres(); int s = socket(AF_UNI
   BOOL yeni = ![NSProcessInfo.processInfo.arguments containsObject:@"--bagla"];
   [NSThread detachNewThreadWithBlock:^{
     if (!baglan()) {
-      NSTask* t = [NSTask new]; t.executableURL = [NSURL fileURLWithPath:[DESTEK stringByAppendingPathComponent:@"win.sh"]]; t.arguments = @[@"baglan"]; NSPipe* e = [NSPipe new]; t.standardError = e; t.standardOutput = NSFileHandle.fileHandleWithNullDevice; t.standardInput = NSFileHandle.fileHandleWithNullDevice;
+      NSTask* t = [NSTask new]; t.executableURL = [NSURL fileURLWithPath:[DESTEK stringByAppendingPathComponent:@"exedock.sh"]]; t.arguments = @[@"baglan"]; NSPipe* e = [NSPipe new]; t.standardError = e; t.standardOutput = NSFileHandle.fileHandleWithNullDevice; t.standardInput = NSFileHandle.fileHandleWithNullDevice;
       if (![t launchAndReturnError:nil]) { ANA( hata(T(@"ExeDock.app was not found in Applications.", @"ExeDock uygulaması bulunamadı.")); ); return; } NSData* d = [e.fileHandleForReading readDataToEndOfFile]; [t waitUntilExit];
       BOOL ok = NO; for (int i = 0; i < 20 && !(ok = baglan()); i++) usleep(200000); if (!ok) { NSString* m = [[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding]; ANA( hata(m.length ? m : T(@"Could not connect to Windows.", @"Windows'a bağlanılamadı.")); ); return; }
     }

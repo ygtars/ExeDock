@@ -13,7 +13,7 @@
 ExeDock'un amacı, **masaüstü programlarını test etmek ve ara sıra kullanmak**. **Oyun, 3D ve video için uygun değildir**; ekran kartı ve ses desteği yoktur. Bu tür işler için Parallels, CrossOver veya gerçek bir Windows bilgisayar daha doğru seçimdir.
 
 > [!WARNING]
-> Proje henüz çok yeni ve yalnızca aşağıda anlattığım sistemde denendi. **Tek komutla kurulumun sıfırdan testi sürüyor.** Bir sorunla karşılaşırsanız lütfen issue açın.
+> Proje henüz çok yeni ve yalnızca aşağıda anlattığım sistemde denendi. Bir sorunla karşılaşırsanız lütfen issue açın.
 
 ## Özellikler
 
@@ -67,6 +67,7 @@ Buna rağmen günlük kullanımda hız veya görüntü sorunu yaşamıyorum. Yaz
 |---|---|
 | Bağlantı açıkken program başlatma | 1,5-3 saniye |
 | Bağlantı dahil ilk programı başlatma | 9-18 saniye |
+| Windows kapalıyken iki programı birden başlatma | 18 saniye |
 | Pencere kapatma | 0,04 saniye |
 
 Süreleri Not Defteri, Paint ve WordPad gibi küçük programlarla birer kez ölçtüm; kapsamlı bir performans testi değildir. İnternet üzerinden veya daha yavaş bir ağda denemedim.
@@ -85,7 +86,9 @@ cd ExeDock
 ./setup.sh kullanici@sunucu ~/Downloads/windows-server-2019.iso
 ```
 
-Kurulum betiği sunucuya KVM'yi ve Windows'u kurar, ardından uygulamayı Mac'inizde derler. `.exe` ve `.msi` dosyaları bundan sonra ExeDock ile açılır. Ayarları `~/.config/exedock/config` dosyasından değiştirebilirsiniz.
+Kurulum betiği sunucuya KVM'yi ve Windows'u kurar, ardından uygulamayı Mac'inizde derler. Bende yaklaşık 17 dakika sürdü, bunun büyük kısmı ISO dosyasının kopyalanmasıydı. Kurulumun sonunda macOS, `.exe` ve `.msi` dosyalarının ExeDock ile açılmasını isteyip istemediğinizi sorar.
+
+Windows için en fazla 32 GB'lık bir disk oluşturulur. Sunucuda yer azsa daha küçük bir disk seçebilirsiniz: `DISK_GB=24 MIN_GB=30 ./setup.sh ...`. Ayarları `~/.config/exedock/config` dosyasından değiştirebilirsiniz.
 
 ## Güvenlik
 
