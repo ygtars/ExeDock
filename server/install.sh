@@ -17,7 +17,14 @@ check)
   [[ $($V net-info default) =~ Active:\ *yes ]] || $V net-start default; $V net-autostart default
   if [[ $($V net-dumpxml default) == *"ip='$IP'"* ]]; then die "$IP is already reserved in the libvirt network"; fi ;;
 create)
-  trap 'rm -f password iso/autounattend.xml unattend.iso' EXIT # these hold the password
+  undo() { # on failure leave nothing behind, so setup.sh can simply be run again
+    rm -f password iso/autounattend.xml unattend.iso # these hold the password
+    [ -n "$DONE" ] && return
+    [ -n "$MAC" ] && $V net-update default delete ip-dhcp-host "<host mac='$MAC' name='$VM' ip='$IP'/>" --live --config
+    sudo rm -f -- "${I:?}/${VM:?}-windows.iso" "${I:?}/${VM:?}-virtio.iso" "${I:?}/${VM:?}-unattend.iso"
+    rm -f windows.iso virtio.iso iso/setup.ps1 iso/key.pub autounattend.xml setup.ps1 key.pub install.sh; rmdir iso; rmdir "$PWD"
+  }
+  trap undo EXIT
   MAC=$(printf '52:54:00:%02x:%02x:%02x' $((RANDOM % 256)) $((RANDOM % 256)) $((RANDOM % 256)))
   $V net-update default add ip-dhcp-host "<host mac='$MAC' name='$VM' ip='$IP'/>" --live --config
   curl -fsSL --retry 3 -o virtio.iso https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
@@ -27,9 +34,9 @@ create)
   for f in windows virtio unattend; do sudo mv "$f.iso" "$I/$VM-$f.iso"; sudo chown root:root "$I/$VM-$f.iso"; done
   sudo virt-install --connect qemu:///system --name "$VM" --memory 4096 --vcpus 4 --cpu host-passthrough --machine q35 --osinfo detect=on,require=off --import \
     --features hyperv.relaxed.state=on,hyperv.vapic.state=on,hyperv.spinlocks.state=on,hyperv.spinlocks.retries=8191 --clock offset=localtime,hypervclock_present=yes \
-    --disk "path=$I/$VM.qcow2,size=32,format=qcow2,bus=virtio,discard=unmap,boot.order=1" \
+    --disk "path=$I/$VM.qcow2,size=${DISK_GB:-32},format=qcow2,bus=virtio,discard=unmap,boot.order=1" \
     --disk "path=$I/$VM-windows.iso,device=cdrom,bus=sata,readonly=on,boot.order=2" --disk "path=$I/$VM-virtio.iso,device=cdrom,bus=sata,readonly=on" --disk "path=$I/$VM-unattend.iso,device=cdrom,bus=sata,readonly=on" \
-    --network "network=default,model=virtio,mac=$MAC" --graphics vnc,listen=127.0.0.1 --video vga --channel unix,target.type=virtio,target.name=org.qemu.guest_agent.0 --noautoconsole ;;
+    --network "network=default,model=virtio,mac=$MAC" --graphics vnc,listen=127.0.0.1 --video vga --channel unix,target.type=virtio,target.name=org.qemu.guest_agent.0 --noautoconsole; DONE=1 ;;
 finish)
   $V shutdown "$VM"; for i in $(seq 1 90); do [ "$($V domstate "$VM" | head -1)" = "shut off" ] && break; sleep 2; done
   [ "$($V domstate "$VM" | head -1)" = "shut off" ] || die "Windows did not shut down"
