@@ -5,4 +5,4 @@ $t = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-Time
 Register-ScheduledTask nx-bos -Action $a -Trigger $t -User SYSTEM -RunLevel Highest -Force | Out-Null
 if (-not (Test-Path C:\nx\temel.txt)) { & C:\nx\liste.ps1 -Temel }
 New-Item HKLM:\SOFTWARE\Policies\Microsoft\Windows\DWM -Force | Out-Null; Set-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\DWM DisallowAnimations 1 -Type DWord
-'12' | Set-Content C:\nx\surum
+'13' | Set-Content C:\nx\surum

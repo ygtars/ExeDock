@@ -1,12 +1,12 @@
 #!/bin/bash
-# Talks to the Windows VM. exedock.sh dosya <path>... | baglan | goster | masaustu | esitle | izle | kapat | temiz
+# Talks to the Windows VM. exedock.sh dosya <path>... | baglan | goster | masaustu | yer | yersil | esitle | izle | kapat | temiz
 CONF="${EXEDOCK_CONFIG:-$HOME/.config/exedock/config}"
 TR=; [[ $(/usr/bin/defaults read -g AppleLanguages 2>/dev/null | sed -n 2p) == *tr* ]] && TR=1
 m() { [ "$TR" ] && printf '%s' "$2" || printf '%s' "$1"; } # m <English> <Türkçe>
 [ -f "$CONF" ] || { m "ExeDock is not set up yet. Run setup.sh first." "ExeDock henüz kurulmamış. Önce setup.sh çalıştır." >&2; exit 1; }
 PORT=13389; COMPUTER=EXEDOCK; SNAPSHOT=clean; KEYBOARD=409; APPS=/Applications/Windows
 . "$CONF" # HOST, VM, IP
-H="$HOST"; SURUM=12; YUZ=6
+H="$HOST"; SURUM=13; YUZ=6
 R="$(cd "$(dirname "$0")" && pwd)"; UYG="$APPS"; DURUM="$HOME/Library/Application Support/ExeDock"
 O=(-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new)
 export LC_ALL=en_US.UTF-8
@@ -117,6 +117,11 @@ masaustu) # FreeRDP penceresi; parola Anahtar Zinciri'nden stdin ile gider
   hazirla; F=$(ls /opt/homebrew/opt/freerdp/bin/sdl-freerdp /usr/local/opt/freerdp/bin/sdl-freerdp 2>/dev/null | head -1); [ -n "$F" ] || hata "$(m "FreeRDP was not found: brew install freerdp" "FreeRDP bulunamadı: brew install freerdp")"
   c=$(w '& C:\nx\kimlik.ps1' | tr -dc '0-9a-f'); [ ${#c} = 64 ] || hata "$(m "The identity of Windows could not be verified." "Windows'un kimliği doğrulanamadı.")"
   ( trap '' HUP; { printf '%s\n' /v:127.0.0.1:$PORT "/u:test" "/d:$COMPUTER" "/cert:deny,fingerprint:sha256:$(printf %s "$c" | sed 's/../&:/g; s/:$//')" /size:1600x1000 +dynamic-resolution +clipboard "/kbd:layout:0x$KEYBOARD" "/t:Windows"; printf '/p:'; /usr/bin/security find-generic-password -a test -s "exedock-$VM" -w; } | WLOG_LEVEL=ERROR "$F" /args-from:stdin >"$HOME/Library/Logs/ExeDock-desktop.log" 2>&1 ) >/dev/null 2>&1 & ;;
+yer|yersil) # gereksiz dosyaların boyutu (MB) / hepsini sil
+  /usr/bin/pgrep -xU "$UID" Yuz >/dev/null && hata "$(m "Close the open Windows programs first." "Önce açık Windows programlarını kapat.")"
+  hazirla; c=$(w "& C:\\nx\\temizle.ps1 $([ "$1" = yersil ] && echo -Sil)")
+  case "$c" in *KURULUM*) hata "$(m "An installation is still running in Windows. Try again when it is finished." "Windows'ta süren bir kurulum var. Bitince yeniden dene.")";; esac
+  c=$(printf '%s\n' "$c" | sed -n 's/^BOYUT \([0-9]*\)$/\1/p'); [ -n "$c" ] || hata "$(m "Windows did not answer." "Windows yanıt vermedi.")"; echo $((c / 1000000)) ;;
 goster) mkdir -p "$UYG"; rm -f "$DURUM/gizli"; /usr/bin/open "$UYG" ;;
 esitle) hazirla; rm -f "$DURUM/gizli"; esitle ;;
 izle) SIL=1; i=0; while :; do i=$((i+1)); [ $i -le 180 ] && sleep 8 || sleep 30; s '[ "$(LC_ALL=C virsh -c qemu:///system domstate '"$VM"' | head -1)" = running ]' || exit 0; esitle; done ;;

@@ -25,6 +25,7 @@ ExeDock'un amacı, **masaüstü programlarını test etmek ve ara sıra kullanma
 - **Gerçek simgeler:** Finder, `.exe` dosyalarını kendi simgeleriyle gösterir.
 - **Ortak pano:** Mac ile Windows arasında metin kopyalayıp yapıştırabilirsiniz.
 - **Kopyalama penceresi:** Büyük dosyalarda ne kadarının gittiğini ve kalan süreyi gösterir, isterseniz vazgeçebilirsiniz.
+- **Yer açma:** Windows'taki eski kurulum dosyalarını, geçici dosyaları ve inmiş güncellemeleri siler, boşalan yeri sunucuya geri verir.
 - **Tam masaüstü:** Gerektiğinde Windows masaüstünü şifre sormadan ayrı bir pencerede açar.
 - **Arkada süren kurulumlar:** Kurulum penceresini gizleyip arkada çalışırsa küçük bir pencere kurulumun sürdüğünü gösterir.
 - **Otomatik kapanma:** Windows, yaklaşık 30 dakika kullanılmadığında kapanır.

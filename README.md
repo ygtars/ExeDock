@@ -29,6 +29,7 @@ If you also have a small Mac and a server with some room, I hope it makes your d
 - **Finder shows the real icon** inside `.exe` files.
 - **Text clipboard** works both ways.
 - **Copy progress:** large installers show how much has been sent and how long is left, and you can cancel.
+- **Free up space:** one click deletes old installers, temporary files and downloaded updates in Windows, and gives the space back to the server.
 - **Full desktop** when you need it, in its own window and without a password prompt.
 - **Hidden installs stay visible.** If an installer hides its window while it works, a small window tells you it is still running.
 - **Windows shuts itself down** after about 30 minutes without use.
