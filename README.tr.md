@@ -42,6 +42,31 @@ Kurulum.app ─┘
 
 Görünmeyen bir çekirdek, [FreeRDP](https://www.freerdp.com) ile tek bir RemoteApp (RAIL) oturumu tutar. Her Windows penceresi, ait olduğu programın küçük Mac uygulamasına verilir.
 
+## Benim düzenim ve nasıl hissettirdiği
+
+| | |
+|---|---|
+| **Mac** | iMac M1, 8 GB RAM, 4.5K Retina ekran |
+| **Sunucu** | Intel Core i7-11700F, 16 GB RAM, NVMe disk, Ubuntu 24.04, başka işlere de bakıyor |
+| **Windows** | Server 2019, 4 vCPU, 4 GB RAM |
+| **Ağ** | Aynı ev ağı. Sunucu gigabit kabloda, Mac ise **Wi-Fi**'da (802.11ac, yaklaşık 7 ms ping) |
+
+```
+iMac M1 ))) Wi-Fi ))) modem ─── gigabit kablo ─── Linux sunucu ─ özel ağ ─ Windows
+```
+
+Windows'un ev ağında adresi yok. Sunucunun içindeki özel bir ağda duruyor, Mac ona SSH üzerinden ulaşıyor.
+
+Wi-Fi üstünden, tam Retina çözünürlükte bile günlük kullanımda hız ya da çizim sorunu yaşamıyorum: yazı yazmak, menüler, pencere taşımak ve boyutlandırmak gayet rahat. Ölçtüğüm birkaç süre:
+
+| | |
+|---|---|
+| Bağlıyken bir program açmak | 1,5 - 3 saniye |
+| İlk programı açmak, bağlantı dahil | 9 - 18 saniye |
+| Pencere kapatmak | 0,04 saniye |
+
+Bunlar Not Defteri, Paint ve WordPad gibi küçük programlarla yapılmış tekil ölçümler, kapsamlı bir hız testi değil. İnternet üzerinden ya da yavaş bağlantıda denemedim.
+
 ## Gerekenler
 
 - [Homebrew](https://brew.sh) ve Xcode komut satırı araçları kurulu bir Mac (`xcode-select --install`)

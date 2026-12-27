@@ -42,6 +42,31 @@ Setup.app   ─┘
 
 A hidden core process holds a single RemoteApp (RAIL) session using [FreeRDP](https://www.freerdp.com). Each Windows window is handed to the small Mac app of the program it belongs to.
 
+## My setup, and how it feels
+
+| | |
+|---|---|
+| **Mac** | iMac M1, 8 GB RAM, 4.5K Retina display |
+| **Server** | Intel Core i7-11700F, 16 GB RAM, NVMe disk, Ubuntu 24.04, also busy with other jobs |
+| **Windows VM** | Server 2019, 4 vCPU, 4 GB RAM |
+| **Network** | Same home network. The server is on gigabit cable, the Mac is on **Wi-Fi** (802.11ac, about 7 ms ping) |
+
+```
+iMac M1 ))) Wi-Fi ))) router ─── gigabit cable ─── Linux server ─ private network ─ Windows VM
+```
+
+The VM has no address on the home network. It sits on a private network inside the server, and the Mac reaches it through SSH.
+
+Even over Wi-Fi, at full Retina resolution, I have no trouble with speed or drawing in day-to-day use: typing, menus, moving and resizing windows feel fine. A few times I measured:
+
+| | |
+|---|---|
+| Opening a program while connected | 1.5 to 3 seconds |
+| Opening the first program, including the connection | 9 to 18 seconds |
+| Closing a window | 0.04 seconds |
+
+These are single measurements with small programs such as Notepad, Paint and WordPad, not a benchmark. I have not tried it over the internet or a slow connection.
+
 ## Requirements
 
 - A Mac with [Homebrew](https://brew.sh) and the Xcode command line tools (`xcode-select --install`)
